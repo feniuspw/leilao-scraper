@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClassificationOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "classified",
+        "error"
+      ]
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attributes_json": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "playstation",
+            "playstation_2",
+            "playstation_3",
+            "playstation_4",
+            "playstation_5",
+            "psp",
+            "ps_vita",
+            "xbox",
+            "xbox_360",
+            "xbox_one",
+            "xbox_series",
+            "nintendo",
+            "nes",
+            "super_nintendo",
+            "nintendo_64",
+            "gamecube",
+            "nintendo_wii",
+            "nintendo_wii_u",
+            "nintendo_switch",
+            "game_boy",
+            "game_boy_color",
+            "game_boy_advance",
+            "nintendo_ds",
+            "nintendo_3ds",
+            "sega_master_system",
+            "mega_drive",
+            "sega_saturn",
+            "dreamcast",
+            "atari_2600",
+            "neo_geo",
+            "pc_gaming",
+            "multi_platform",
+            "mixed",
+            "unknown",
+            null
+          ]
+        },
+        "media_format": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "cartridge",
+            "disc",
+            "cd",
+            "dvd",
+            "blu_ray",
+            "cassette",
+            "digital_media",
+            "paper",
+            "hardware",
+            "unknown",
+            null
+          ]
+        },
+        "bundle_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "console_only",
+            "games_only",
+            "accessories_only",
+            "mixed",
+            "unknown",
+            null
+          ]
+        }
+      },
+      "required": [
+        "platform",
+        "media_format",
+        "bundle_scope"
+      ]
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "non_gaming_item",
+        "insufficient_information",
+        "taxonomy_conflict",
+        "classification_failure",
+        null
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "category",
+    "subcategory",
+    "attributes_json",
+    "error_code",
+    "reason"
+  ]
+}

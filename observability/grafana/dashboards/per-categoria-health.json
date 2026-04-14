@@ -1,0 +1,41 @@
+{
+  "title": "Per-Categoria Health",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Categories Completed per 15m",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (categoria_slug) (count_over_time({event=\"categoria_done\"} | json [15m]))",
+          "legendFormat": "{{categoria_slug}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Categories Failed per 15m",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (categoria_slug) (count_over_time({event=\"categoria_failed\"} | json [15m]))",
+          "legendFormat": "{{categoria_slug}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Top Categories by Items Found",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "topk(15, sum by (categoria_slug) (sum_over_time({event=\"categoria_done\"} | json | unwrap items_found [6h])))",
+          "legendFormat": "{{categoria_slug}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Workers Efficiency",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Detail Latency Avg (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "avg_over_time({worker=\"detail\"} | json | event=\"message_handled\" | unwrap duration_ms [5m])",
+          "legendFormat": "detail_avg_ms"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Persist Latency Avg (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "avg_over_time({worker=\"persist\"} | json | event=\"message_handled\" | unwrap duration_ms [5m])",
+          "legendFormat": "persist_avg_ms"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Messages Processed per 5m",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (worker) (count_over_time({worker=~\"detail|persist|route|update\"} | json | event=\"message_handled\" [5m]))",
+          "legendFormat": "{{worker}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Update Skip Rate",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate({event=\"update_skip\"} | json [5m]))",
+          "legendFormat": "update_skip"
+        }
+      ]
+    }
+  ]
+}

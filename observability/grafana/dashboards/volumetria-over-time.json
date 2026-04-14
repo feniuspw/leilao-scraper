@@ -1,0 +1,52 @@
+{
+  "title": "Volumetria Over Time",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Discovered Publish Volume",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({event=\"queue_publish\"} | json | queue=\"auction.items.discovered\" [5m]))",
+          "legendFormat": "discovered_5m"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Insert Queue Publish Volume",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({event=\"queue_publish\"} | json | queue=\"auction.items.insert\" [5m]))",
+          "legendFormat": "insert_5m"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Persist Insert Volume",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({event=\"persist_insert\"} | json [5m]))",
+          "legendFormat": "persist_5m"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Classification Queue Volume",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({event=\"queue_publish\"} | json | queue=\"auction.items.classify\" [5m]))",
+          "legendFormat": "classify_5m"
+        }
+      ]
+    }
+  ]
+}

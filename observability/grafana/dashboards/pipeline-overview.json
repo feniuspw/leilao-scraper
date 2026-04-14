@@ -1,0 +1,52 @@
+{
+  "title": "Pipeline Overview",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Discovery Publish Rate",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate({event=\"queue_publish\"} | json | queue=\"auction.items.discovered\" [5m]))",
+          "legendFormat": "discovered"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Persist Insert Rate",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate({event=\"persist_insert\"} | json [5m]))",
+          "legendFormat": "persist_insert"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Categories Completed",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({event=\"categoria_done\"} | json [15m]))",
+          "legendFormat": "categoria_done"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker Throughput",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (worker) (rate({worker=~\"detail|persist|route|update\"} | json | event=\"message_handled\" [5m]))",
+          "legendFormat": "{{worker}}"
+        }
+      ]
+    }
+  ]
+}

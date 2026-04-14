@@ -1,0 +1,118 @@
+{
+  "title": "Errors Overview",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "15s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "HTTP Timeouts (15m)",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | logger=\"scraper_client\" | event=\"http_fetch_error\" | error=~\".*timed out.*\" [15m]))"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Circuit Trips (15m)",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | event=\"http_circuit_trip\" [15m]))"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "DLQ Publishes (15m)",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | event=\"queue_dlq_publish\" [15m]))"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Fatal Worker Errors (15m)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | event=\"queue_consume_fatal_error\" [15m]))"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP Timeouts Over Time",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | logger=\"scraper_client\" | event=\"http_fetch_error\" | error=~\".*timed out.*\" [5m]))",
+          "legendFormat": "timeouts_5m"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker Errors by Queue",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        {
+          "expr": "sum by (queue) (count_over_time({job=\"leilao-scraper\"} | json | event=\"queue_consume_transient_error\" [5m]))",
+          "legendFormat": "transient {{queue}}"
+        },
+        {
+          "expr": "sum by (queue) (count_over_time({job=\"leilao-scraper\"} | json | event=\"queue_consume_fatal_error\" [5m]))",
+          "legendFormat": "fatal {{queue}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Circuit Breaker Events",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | event=\"http_circuit_trip\" [5m]))",
+          "legendFormat": "trip_5m"
+        },
+        {
+          "expr": "sum(count_over_time({job=\"leilao-scraper\"} | json | event=\"http_circuit_open\" [5m]))",
+          "legendFormat": "open_5m"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Top Failing Hosts",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "targets": [
+        {
+          "expr": "topk(10, sum by (host) (count_over_time({job=\"leilao-scraper\"} | json | logger=\"scraper_client\" | event=\"http_fetch_error\" [15m])))",
+          "legendFormat": "{{host}}"
+        }
+      ]
+    },
+    {
+      "type": "logs",
+      "title": "Recent Fetch Errors",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 20 },
+      "targets": [
+        {
+          "expr": "{job=\"leilao-scraper\"} | json | logger=\"scraper_client\" | event=~\"http_fetch_error|http_circuit_trip|http_circuit_open\" | line_format \"{{.ts}} {{.event}} host={{.host}} url={{.url}} err={{.error}} attempt={{.attempt}}\""
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true
+      }
+    }
+  ]
+}
